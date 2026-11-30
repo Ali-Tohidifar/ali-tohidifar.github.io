@@ -12,7 +12,7 @@ GitHub READMEs, and Crossref for DOIs.
 | Field | Value |
 |---|---|
 | Name | Ali TohidiFar (published as "Ali Tohidifar") |
-| Role | PhD candidate, University of Toronto; Computer Vision Engineer, Plan0 |
+| Role | Computer Vision Engineer, Plan0 (full time); PhD candidate, University of Toronto |
 | Lab | Construction Vision Lab, Civil & Mineral Engineering, University of Toronto |
 | Advisor | Prof. Daeho Kim |
 | Location | Toronto, Canada |
