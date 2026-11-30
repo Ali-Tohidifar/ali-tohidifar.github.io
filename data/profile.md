@@ -12,7 +12,7 @@ GitHub READMEs, and Crossref for DOIs.
 | Field | Value |
 |---|---|
 | Name | Ali TohidiFar (published as "Ali Tohidifar") |
-| Role | Computer Vision Engineer, Plan0 (full time); PhD candidate, University of Toronto |
+| Role | Computer Vision Engineer, Plan0 (full time); PhD, University of Toronto (defended 2026) |
 | Lab | Construction Vision Lab, Civil & Mineral Engineering, University of Toronto |
 | Advisor | Prof. Daeho Kim |
 | Location | Toronto, Canada |
@@ -32,11 +32,14 @@ inverse graphics, physics-based scene simulation, generative models for realism.
 
 ## Research series: "Make it till you fake it"
 
-| Part | Name | Years | Key results | Paper | Code |
+Thesis: *Make It Till You Fake It: Synthetic data, targeted adaptation, and self-improving Visual AI for construction.*
+Core idea: a failure is not an error, it is a specification. Numbers below are from the defense presentation (v7).
+
+| Part | Name | Question | Key results | Paper | Code |
 |---|---|---|---|---|---|
-| I | BlendCon | 2021–2023 | YOLOv7 trained only on synthetic data: 71% AP vs 75% with real data. 2D/3D boxes, keypoints, segmentation, depth labels. | AiC 167 (2024) 105696 | Ali-Tohidifar/BlendCon |
-| II | SDAL | 2023–2024 | +13.14% AP over source-only; 250 labelled target images; retrieval over 40K synthetic scenes (DenseNet201 + k-NN) | AiC 190 (2026) 107119 | Ali-Tohidifar/SDAL |
-| III | IG-SDAL | 2025–now | AP0.5 68.7% → 89.5% over 10 overnight cycles, no manual labels, 2.7 points below fully supervised | Under review | Ali-Tohidifar/IG-SDAL |
+| I | BlendCon (random) | Can synthetic data alone match real? | 20K synthetic images, no real image: 71% AP, level with the 20K real model; largest real model 4 points ahead. Synthetic wins past IoU 0.85. 47 site scans (~648,000 m²), 555 avatar and mo-cap combinations, six label modalities. 985,660 images on 260 VMs in two days. | AiC 167 (2024) 105696 | Ali-Tohidifar/BlendCon |
+| II | SDAL (targeted) | Can failures steer generation? | Target AP 31.42 → 44.56 after seven cycles (+13.14; random synthetic +3.25). Beats target-only fine-tuning (42.10), SSDA-YOLO and Adaptive Teacher. 663-image labelled probe, 250 worst frames per cycle, none in training. ~$147 GPU vs ~$10,500 annotation. | AiC 190 (2026) 107119 | Ali-Tohidifar/SDAL |
+| III | IG-SDAL (reconstructive) | Can reconstruction replace the database? | Active Toronto site, two LiDAR-scanned zones, ten nights: AP0.5 68.7 → 89.5 with zero labels. Active learning with 200 labels: 89.0; supervised ceiling 92.2. Day 10 after site change: frozen 56.9, IG-SDAL 75.0. ~15% of reconstructions fail under heavy occlusion. | Under review | Ali-Tohidifar/IG-SDAL |
 
 ## Publications
 
@@ -58,13 +61,13 @@ inverse graphics, physics-based scene simulation, generative models for realism.
 ## Experience
 
 - **Computer Vision Engineer, Plan0** (2024–now, Toronto). End-to-end ML pipeline on GCP; polygon-based segmentation and multi-modal detection for architectural drawings; containerised model services; LLM-based document extraction; cross-view association and 3D reconstruction; workflow reduced from months to hours.
-- **Research Assistant, University of Toronto** (2021–now). BlendCon, SDAL, Decomposer retrieval, IG-SDAL, ControlNet fine-tuning for realism.
+- **Research Assistant, University of Toronto** (2021–2026). BlendCon, SDAL, Decomposer retrieval, IG-SDAL, ControlNet fine-tuning for realism.
 - **Teaching Assistant, University of Toronto** (2022–2024). APS360, CSC384, APS106, APS1001, CIV580, CIV280.
 - **MSc Researcher, Sharif University of Technology** (2018–2021, Tehran). ML tools on building information models; BIM for maintenance and hospital resilience.
 
 ## Education
 
-- PhD, Deep Learning-based Computer Vision, University of Toronto, 2021–now
+- PhD, Deep Learning-based Computer Vision, University of Toronto, 2021–2026
 - MSc, Construction Engineering & Management, Sharif University of Technology, 2018–2021
 - BSc, Civil & Environmental Engineering, University of Tabriz, 2014–2018
 - Coursework: Machine Learning (Stanford, 2021); Deep Learning (DeepLearning.AI, 2022); GANs and How Diffusion Models Work (DeepLearning.AI, 2023)
@@ -99,16 +102,17 @@ inverse graphics, physics-based scene simulation, generative models for realism.
 
 | File | Origin |
 |---|---|
-| `assets/img/ali-tohidifar.jpg` | Profile picture |
-| `assets/img/blendcon-method.jpg` | BlendCon pipeline figure |
-| `assets/img/blendcon-samples.jpg` | BlendCon synthetic samples figure |
-| `assets/img/sdal-overview.jpg` | SDAL overview figure |
-| `assets/img/ig-sdal-oracle.jpg` | IG-SDAL oracle figure |
+| `assets/img/ali-tohidifar.jpg` | Profile picture (supplied 30 Nov 2026) |
+| `assets/img/research/blendcon-*` | BlendCon pipeline, samples, AP and IoU charts, rendered clip (paper figures and defense deck) |
+| `assets/img/research/sdal-*` | SDAL framework, domain-gap PCA, training curves, comparison table (defense deck) |
+| `assets/img/research/ig-sdal-*` | IG-SDAL pipeline, segmentation, avatar clip, site scans, gain, resilience, ablation (defense deck) |
+
+Held back from the site: deck figures that show identifiable workers on the real test site
+(the failure-case decomposition grid, before/after detections, the oracle walkthrough video).
 
 ## Open questions for Ali
 
 - Preferred name spelling on the site: "TohidiFar" (CV, LinkedIn) or "Tohidifar" (papers, GitHub)?
-- PhD status: still "candidate", or defended?
 - Job title at Plan0: the CVs use Computer Vision Engineer, ML Engineer and Applied ML Scientist.
 - A downloadable CV PDF is not published yet, because every existing PDF includes a phone number.
 - Paper figures are reused from the published articles; check the journal's reuse terms.
