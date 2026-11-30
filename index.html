@@ -9,7 +9,7 @@
 <meta property="og:description" content="Computer vision engineer at Plan0 and PhD candidate at the University of Toronto. Synthetic data, active learning and self-improving vision models.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ali-tohidifar.github.io/">
-<meta property="og:image" content="https://ali-tohidifar.github.io/assets/img/blendcon-samples.jpg">
+<meta property="og:image" content="https://ali-tohidifar.github.io/assets/img/research/blendcon-samples.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2315181d'/%3E%3Crect x='6' y='6' width='20' height='20' fill='none' stroke='%23e8500f' stroke-width='3'/%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark");}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -103,68 +103,175 @@
 <!-- ================= RESEARCH ================= -->
 <section id="research">
   <div class="wrap">
-    <div class="sec-head"><span class="num mono">02</span><h2>Research</h2><p>One question in three parts: the “Make it till you fake it” series.</p></div>
+    <div class="sec-head"><span class="num mono">02</span><h2>Research</h2><p>My thesis, “Make it till you fake it”, in three papers.</p></div>
 
-    <div class="trilogy">
-      <article class="paper reveal">
-        <div class="body">
-          <span class="tag">Part I</span> <span class="tag ghost">2021 – 2023</span>
-          <h3>BlendCon</h3>
-          <div class="sub">Can synthetic images replace real ones?</div>
-          <p>A fully automated Blender pipeline that composes animated worker avatars into scanned 3D construction sites, randomises camera and lighting, and renders images with pixel-accurate labels: 2D and 3D boxes, keypoints, segmentation masks and depth.</p>
-          <div class="metrics">
-            <div><b>71% AP</b><span>YOLOv7, synthetic-only training</span></div>
-            <div><b>4 pts</b><span>gap to real-data training</span></div>
-            <div><b>5</b><span>label modalities per frame</span></div>
-          </div>
-          <div class="links">
-            <a class="chip" href="https://doi.org/10.1016/j.autcon.2024.105696">Paper ↗</a>
-            <a class="chip" href="https://github.com/Ali-Tohidifar/BlendCon">Code ↗</a>
-          </div>
-        </div>
-        <div class="fig"><img src="assets/img/blendcon-method.jpg" alt="BlendCon pipeline: scene integration, avatar placement, lighting and camera setup, followed by automatic labelling into depth maps, segmentation masks, 2D and 3D boxes and keypoints" loading="lazy" width="1600" height="1257"></div>
-      </article>
-
-      <article class="paper reveal">
-        <div class="body">
-          <span class="tag">Part II</span> <span class="tag ghost">2023 – 2024</span>
-          <h3>SDAL</h3>
-          <div class="sub">Can we generate only the data the model needs?</div>
-          <p>Synthetic Deep Active Learning finds the images a detector fails on, retrieves the closest scenes from a bank of 40,000 simulated ones, recovers their simulation parameters, and renders targeted training data around each failure. The loop repeats until the model stops failing.</p>
-          <div class="metrics">
-            <div><b>+13.14% AP</b><span>over source-only training</span></div>
-            <div><b>250</b><span>labelled target images needed</span></div>
-          </div>
-          <div class="links">
-            <a class="chip" href="https://doi.org/10.1016/j.autcon.2026.107119">Paper ↗</a>
-            <a class="chip" href="https://github.com/Ali-Tohidifar/SDAL">Code ↗</a>
-          </div>
-        </div>
-        <div class="fig"><img src="assets/img/sdal-overview.jpg" alt="SDAL loop: train the detector, evaluate uncertainty on target data, decompose failures into simulation parameters, generate targeted synthetic data, and add it back to the training set" loading="lazy" width="1059" height="441"></div>
-      </article>
-
-      <article class="paper reveal">
-        <div class="body">
-          <span class="tag">Part III</span> <span class="tag ghost">2025 – now</span>
-          <h3>IG-SDAL</h3>
-          <div class="sub">Can the loop run with no labels at all?</div>
-          <p>An inverse-graphics oracle rebuilds each failure image in 3D (worker meshes, poses, camera, scene layout), re-renders it under physical constraints, and feeds the automatically annotated result back into training. A deployed detector adapts to a new site overnight, on its own.</p>
-          <div class="metrics">
-            <div><b>68.7 → 89.5</b><span>AP<sub>0.5</sub> over ten overnight cycles</span></div>
-            <div><b>0</b><span>manual labels</span></div>
-            <div><b>2.7 pts</b><span>below full supervision</span></div>
-          </div>
-          <div class="links">
-            <span class="chip">Under review</span>
-            <a class="chip" href="https://github.com/Ali-Tohidifar/IG-SDAL">Repository ↗</a>
-          </div>
-        </div>
-        <div class="fig"><img src="assets/img/ig-sdal-oracle.jpg" alt="IG-SDAL oracle: a failure case is decomposed into camera localisation, human avatar reconstruction and pose estimation, assembled into a 3D scene and re-rendered" loading="lazy" width="1023" height="475"></div>
-      </article>
+    <div class="thesis reveal">
+      <blockquote>A failure is not an error. It is a specification.</blockquote>
+      <p>When a detector misses a worker, that image says exactly which viewpoint, posture, lighting and occlusion the model cannot handle. I treat it as an input to a generator, not a request to an annotator. Each paper takes that idea one step further.</p>
+      <ol class="questions">
+        <li><a href="#blendcon"><span class="mono">01 Random</span>Can synthetic data alone match real data?</a></li>
+        <li><a href="#sdal"><span class="mono">02 Targeted</span>Can failures steer what gets generated?</a></li>
+        <li><a href="#ig-sdal"><span class="mono">03 Reconstructive</span>Can reconstruction replace the database?</a></li>
+      </ol>
     </div>
 
-    <div class="gallery reveal"><img src="assets/img/blendcon-samples.jpg" alt="Grid of synthetic construction site images generated by BlendCon, with workers outlined by bounding boxes" loading="lazy" width="1600" height="1241"></div>
-    <p class="cap">Synthetic scenes rendered by BlendCon. Every box, mask and keypoint comes for free from the simulation.</p>
+    <div class="trilogy">
+
+      <!-- ---------- BlendCon ---------- -->
+      <article class="paper reveal" id="blendcon">
+        <header class="paper-head">
+          <div><span class="tag">Part I</span> <span class="tag ghost">Random synthesis</span></div>
+          <h3>BlendCon</h3>
+          <p class="sub">Can a fully automated framework produce images good enough to train models on par with real data?</p>
+          <p class="venue">Tohidifar, Kim &amp; Lee · Automation in Construction 167 (2024)</p>
+        </header>
+        <div class="paper-main">
+          <div class="body">
+            <p>BlendCon is built on the Blender engine and makes a scene and its labels in one pass. It loads a scanned 3D site, places animated workers, sets the camera and sky, and renders. Every image comes out with 2D and 3D boxes, 2D and 3D poses, masks and depth, all synchronised.</p>
+            <p>Behind it is a library of 47 scanned sites covering about 648,000 m² of work zones, and 555 avatar and motion-capture combinations.</p>
+            <ul class="findings">
+              <li>A detector trained on 20K rendered images, with no real image at any stage, reaches <b>71% AP</b>, level with a real-data model of the same size.</li>
+              <li>The largest real-data model is only <b>4 points</b> ahead, with more than twice the annotations.</li>
+              <li>Past <b>IoU 0.85</b>, the synthetic model beats every real one, because rendered labels are pixel-exact and human labels are not.</li>
+              <li>At scale: <b>985,660 images</b> rendered on 260 cloud machines in two days.</li>
+            </ul>
+            <div class="links">
+              <a class="chip" href="https://doi.org/10.1016/j.autcon.2024.105696">Paper ↗</a>
+              <a class="chip" href="https://github.com/Ali-Tohidifar/BlendCon">Code ↗</a>
+            </div>
+          </div>
+          <figure class="lead">
+            <img src="assets/img/research/blendcon-pipeline.jpg" alt="BlendCon pipeline: scene integration, avatar placement, lighting and camera setup, followed by automatic labelling into depth maps, segmentation masks, 2D and 3D boxes and keypoints" loading="lazy" width="1600" height="1257">
+            <figcaption>Synthesis and labelling in one pass.</figcaption>
+          </figure>
+        </div>
+        <div class="figs">
+          <figure>
+            <video src="assets/img/research/blendcon-scenes.mp4" poster="assets/img/research/blendcon-scenes.jpg" autoplay muted loop playsinline preload="none" aria-label="Rendered sequence of animated workers moving through a scanned construction site"></video>
+            <figcaption>A rendered sequence: animated workers in a scanned site.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/research/blendcon-samples.jpg" alt="Grid of synthetic construction images generated by BlendCon with workers outlined by bounding boxes" loading="lazy" width="1600" height="1241">
+            <figcaption>Generated samples across sites, viewpoints and lighting.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/research/blendcon-ap.jpg" alt="Bar chart of AP against number of real bounding boxes used in training, with the synthetic-only model at 71 percent" loading="lazy" width="1300" height="886">
+            <figcaption>Head to head with real data on the same real test set.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/research/blendcon-iou.jpg" alt="Average precision against IoU threshold; the synthetic model overtakes real-data models above 0.85" loading="lazy" width="1200" height="1067">
+            <figcaption>As the IoU threshold tightens, synthetic overtakes real.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ---------- SDAL ---------- -->
+      <article class="paper reveal" id="sdal">
+        <header class="paper-head">
+          <div><span class="tag">Part II</span> <span class="tag ghost">Targeted synthesis</span></div>
+          <h3>SDAL</h3>
+          <p class="sub">Can failures be decomposed into simulation parameters that steer generation, and beat random synthesis?</p>
+          <p class="venue">Tohidifar &amp; Kim · Automation in Construction 190 (2026)</p>
+        </header>
+        <div class="paper-main">
+          <div class="body">
+            <p>BlendCon samples at random, so it has no idea what a given model gets wrong. Synthetic Deep Active Learning puts the generator inside the training loop and lets the failures choose the data.</p>
+            <p>The model is trained on public source data and evaluated on the target site. Each failure goes to a synthetic oracle: a decomposer finds its nearest neighbour among 40,000 simulated scenes and reads off the simulation parameters, and an adaptive BlendCon renders targeted look-alikes. They join the training set and the loop goes around again.</p>
+            <ul class="findings">
+              <li>After seven cycles, target-domain AP rises from 31.42 to <b>44.56</b>, a gain of <b>13.14 points</b>.</li>
+              <li>The same budget of random synthetic images buys 3.25 points. Targeting is worth <b>four times</b> as much.</li>
+              <li>It beats fine-tuning on real target labels (42.10) and two domain-adaptation baselines, with <b>no target image</b> in training.</li>
+              <li>About <b>$147 of GPU</b> time, against roughly $10,500 of annotation.</li>
+            </ul>
+            <div class="links">
+              <a class="chip" href="https://doi.org/10.1016/j.autcon.2026.107119">Paper ↗</a>
+              <a class="chip" href="https://github.com/Ali-Tohidifar/SDAL">Code ↗</a>
+            </div>
+          </div>
+          <figure class="lead">
+            <img src="assets/img/research/sdal-framework.jpg" alt="SDAL framework: source training data trains the detector, uncertainty evaluation on target data finds failure cases, the synthetic oracle decomposes them into simulation parameters, and adaptive BlendCon generates targeted synthetic data" loading="lazy" width="1400" height="538">
+            <figcaption>The SDAL loop, with a synthetic oracle in place of a human annotator.</figcaption>
+          </figure>
+        </div>
+        <div class="figs">
+          <figure>
+            <img src="assets/img/research/sdal-domain-gap.jpg" alt="PCA of detector features showing source, target and random synthetic data in separate regions" loading="lazy" width="1200" height="815">
+            <figcaption>The domain gap, seen through the detector's own features.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/research/sdal-training-curves.jpg" alt="Training curves comparing source, target, combined, random synthetic and SDAL" loading="lazy" width="936" height="660">
+            <figcaption>Training curves. Each dip is a cycle where new targeted data enters.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/research/sdal-comparison.jpg" alt="Table comparing SDAL with source-only, SSDA-YOLO, Adaptive Teacher, random synthetic and target-only training" loading="lazy" width="690" height="480">
+            <figcaption>Baselines and ablations.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <!-- ---------- IG-SDAL ---------- -->
+      <article class="paper reveal" id="ig-sdal">
+        <header class="paper-head">
+          <div><span class="tag">Part III</span> <span class="tag ghost">Reconstructive synthesis</span></div>
+          <h3>IG-SDAL</h3>
+          <p class="sub">Can reconstruction replace the database, giving continuous adaptation with zero annotation?</p>
+          <p class="venue">Manuscript under review (2026)</p>
+        </header>
+        <div class="paper-main">
+          <div class="body">
+            <p>SDAL's oracle is a lookup. If a failure falls outside its pool of simulated scenes, it can only be approximated. IG-SDAL rebuilds the actual scene behind each failure instead of retrieving the nearest match. A construction site also never stops changing, so the loop runs every night with nobody in it.</p>
+            <ol class="steps">
+              <li><b>Mine</b> the day's most uncertain frames from the model's own outputs. No labels.</li>
+              <li><b>Segment</b> every coherent region, then let a vision-language model keep the ones that are workers.</li>
+              <li><b>Localise</b> the camera inside the LiDAR scan of the site.</li>
+              <li><b>Reconstruct</b> each worker as a textured 3D avatar that keeps the site's own vests and hardhats.</li>
+              <li><b>Re-render</b> perturbed variants under physical checks. They label themselves, and the detector retrains.</li>
+            </ol>
+            <ul class="findings">
+              <li>On an active Toronto site, AP<sub>0.5</sub> rises from 68.7 to <b>89.5</b> over ten nights with <b>zero labels</b>.</li>
+              <li>That matches active learning fed 200 hand-labelled frames (89.0) and reaches about <b>97%</b> of the fully supervised ceiling (92.2).</li>
+              <li>When the site changed on days 8 to 10, a frozen model fell to 56.9 while the adapted one held at <b>75.0</b>.</li>
+              <li>Known limits: it needs a LiDAR model of the site, and about 15% of reconstructions fail under heavy occlusion.</li>
+            </ul>
+            <div class="links">
+              <span class="chip">Under review</span>
+              <a class="chip" href="https://github.com/Ali-Tohidifar/IG-SDAL">Repository ↗</a>
+            </div>
+          </div>
+          <figure class="lead">
+            <img src="assets/img/research/ig-sdal-pipeline.jpg" alt="IG-SDAL pipeline in four phases: training and evaluation, scene decomposition with camera localisation, segmentation and human reconstruction, 3D scene assembly on the scanned mesh, and synthetic data generation with pose, position and lighting perturbations" loading="lazy" width="1800" height="1617">
+            <figcaption>One night of the loop: decompose the failure, assemble the scene in 3D, generate labelled data.</figcaption>
+          </figure>
+        </div>
+        <div class="figs">
+          <figure>
+            <img src="assets/img/research/ig-sdal-segmentation.jpg" alt="SAM cuts an input frame into class-agnostic masks, and a vision-language model scores each one; segments above 90 percent human likelihood are kept" loading="lazy" width="1400" height="986">
+            <figcaption>Segmenting workers when the detector has already failed: SAM cuts everything, a VLM keeps the humans.</figcaption>
+          </figure>
+          <figure>
+            <video src="assets/img/research/ig-sdal-avatar.mp4" poster="assets/img/research/ig-sdal-avatar.jpg" autoplay muted loop playsinline preload="none" aria-label="A reconstructed, textured 3D avatar of a worker rotating"></video>
+            <figcaption>A clothed 3D avatar rebuilt from a single frame.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/research/ig-sdal-site-scans.jpg" alt="LiDAR scans of two zones on the test site: an enclosed room and an open floor" loading="lazy" width="1600" height="513">
+            <figcaption>The two LiDAR-scanned zones that failures are reassembled inside.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/research/ig-sdal-gain.jpg" alt="AP at 0.5 on a fixed holdout rising from 68.7 to 89.5 over ten adaptation days" loading="lazy" width="1400" height="656">
+            <figcaption>Label-free gain on a fixed holdout over ten nights.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/research/ig-sdal-resilience.jpg" alt="Daily AP on newly introduced data for the frozen source model, active learning, the supervised ceiling and IG-SDAL; the frozen model drops sharply on days 8 to 10" loading="lazy" width="1400" height="817">
+            <figcaption>Each morning's new footage, before the model may learn from it.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/img/research/ig-sdal-ablation.jpg" alt="Three panels comparing IG-SDAL with synthetic-only training, active learning and the supervised ceiling" loading="lazy" width="1600" height="695">
+            <figcaption>The loop taken apart: against synthetic-only, active learning and full supervision.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+    </div>
   </div>
 </section>
 
@@ -447,6 +554,8 @@
     <span>Hosted on GitHub Pages</span>
   </div>
 </footer>
+
+<dialog id="lightbox" aria-label="Enlarged figure"><button class="icon-btn" id="lightbox-close" aria-label="Close">✕</button><img alt=""><p></p></dialog>
 
 <script src="assets/js/main.js"></script>
 </body>

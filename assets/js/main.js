@@ -33,6 +33,25 @@
     });
   });
 
+
+  // Figure lightbox
+  var box = document.getElementById("lightbox");
+  if (box && box.showModal) {
+    var boxImg = box.querySelector("img"), boxCap = box.querySelector("p");
+    document.querySelectorAll(".paper figure img").forEach(function (img) {
+      img.tabIndex = 0;
+      function open() {
+        boxImg.src = img.currentSrc || img.src; boxImg.alt = img.alt;
+        var cap = img.parentNode.querySelector("figcaption");
+        boxCap.textContent = cap ? cap.textContent : "";
+        box.showModal();
+      }
+      img.addEventListener("click", open);
+      img.addEventListener("keydown", function (e) { if (e.key === "Enter") open(); });
+    });
+    box.addEventListener("click", function (e) { if (e.target === box || e.target.id === "lightbox-close") box.close(); });
+  }
+
   if (!("IntersectionObserver" in window)) {
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
     return;
